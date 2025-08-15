@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pelacak Lokasi Real-Time</title>
+        <link rel="stylesheet"
+            href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Pelacak Lokasi Real-Time</h1>
+                <p>Lacak lokasi berdasarkan nomor ponsel</p>
+            </header>
+
+            <div class="main-content">
+                <div class="sidebar">
+                    <div class="user-form">
+                        <h3>Daftar/Login</h3>
+                        <input type="tel" id="phoneNumber"
+                            placeholder="Nomor Ponsel (contoh: 08123456789)"
+                            required>
+                        <input type="text" id="userName" placeholder="Nama Anda"
+                            required>
+                        <button onclick="registerUser()">Daftar & Bagikan
+                            Lokasi</button>
+                    </div>
+
+                    <div class="tracking-section" style="display: none;">
+                        <h3>Lacak Pengguna</h3>
+                        <input type="tel" id="trackPhone"
+                            placeholder="Nomor Ponsel yang ingin dilacak">
+                        <button onclick="trackUser()">Lacak</button>
+
+                        <div id="trackingResult"
+                            style="margin-top: 10px;"></div>
+
+                        <h4>Pengguna Aktif</h4>
+                        <ul id="activeUsers"></ul>
+                    </div>
+
+                    <div class="status">
+                        <p id="status">Silakan daftar untuk memulai</p>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+            </div>
+        </div>
+
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
